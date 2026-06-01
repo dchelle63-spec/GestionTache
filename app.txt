@@ -1,3 +1,4 @@
 1. Ajouter une tâche
 2. Supprimer une tâche
 3. Lister les tâches
+4. Modifier une tâche
