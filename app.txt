@@ -1,1 +1,3 @@
-une ligne
+1. Ajouter une tâche
+2. Supprimer une tâche
+3. Lister les tâches
