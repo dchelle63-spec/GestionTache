@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Document de pose — Installation photovoltaïque 12 panneaux (3×4 portrait)</title>
+<style>
+  body   { margin:0; padding:0; background:#eef3f8; font-family:"Segoe UI",Arial,sans-serif; font-size:13px; color:#1e293b; }
+  .page  { max-width:900px; margin:0 auto; padding:16px; }
+
+  header.doc { background:linear-gradient(180deg,#1d6fa5 0%,#10456a 100%); color:#fff; border-radius:0 0 10px 10px;
+               padding:18px 24px; box-shadow:0 2px 5px rgba(16,69,106,.25); }
+  header.doc h1 { margin:0; font-size:22px; letter-spacing:1px; }
+  header.doc p  { margin:6px 0 0 0; opacity:.9; }
+
+  h2 { color:#10456a; border-bottom:2px solid #1d6fa5; padding-bottom:4px; margin-top:34px; font-size:17px; }
+  h3 { color:#14507a; margin-bottom:6px; }
+
+  .mode { background:#fff; border:1px solid #c5d4e3; border-radius:8px; box-shadow:0 1px 3px rgba(16,69,106,.10);
+          padding:14px 18px; margin:14px 0; }
+  .mode .num { display:inline-block; background:linear-gradient(180deg,#3a9ad9,#1d6fa5); color:#fff; font-weight:bold;
+               border-radius:50%; width:26px; height:26px; line-height:26px; text-align:center; margin-right:8px; }
+
+  .etape { margin:8px 0 8px 0; padding-left:18px; }
+  .etape li { margin:5px 0; }
+
+  .chemin { display:inline-block; background:#eef4fb; border:1px solid #b6c6d8; border-radius:5px;
+            padding:2px 8px; font-size:12px; color:#10456a; }
+
+  table.doc { border-collapse:collapse; width:100%; margin:10px 0; background:#fff; }
+  table.doc th { background:linear-gradient(180deg,#dcebf8,#c9dff1); color:#10456a; border:1px solid #b6c6d8;
+                 border-bottom:2px solid #1d6fa5; padding:6px 8px; text-align:left; }
+  table.doc td { border:1px solid #c9dff1; padding:6px 8px; vertical-align:top; }
+  table.doc tr:nth-child(even) td { background:#f7fafd; }
+
+  .badge { display:inline-block; padding:2px 10px; border-radius:10px; font-size:11px; font-weight:bold; }
+  .badge-attente { background:#fff3cd; color:#8a5a00; border:1px solid #eadfa0; }
+  .badge-encours { background:#dbeafe; color:#14477a; border:1px solid #b6d0f0; }
+  .badge-traitee { background:#d9f2df; color:#1e6b33; border:1px solid #b3dfc0; }
+  .badge-cond    { background:#f1e7fb; color:#5b2d8e; border:1px solid #d5c3ee; }
+
+  .note { background:#fff8e6; border:1px solid #eadfa0; border-radius:6px; padding:8px 12px; margin:10px 0; }
+  .astuce { background:#eef4fb; border:1px solid #b6d0f0; border-radius:6px; padding:8px 12px; margin:10px 0; }
+  .danger { background:#fdeceb; border:1px solid #f0b9b4; border-radius:6px; padding:8px 12px; margin:10px 0; }
+
+  .oblig { color:#c0392b; font-weight:bold; }
+  footer.doc { margin:30px 0 10px 0; color:#889; font-size:11px; text-align:center; }
+  kbd { background:#fff; border:1px solid #b6c6d8; border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:12px; }
+  code { background:#f1f5f9; border:1px solid #dbe3ec; border-radius:3px; padding:0 4px; font-size:12px; }
+
+  figure { margin:14px auto; text-align:center; background:#f7fafd; border:1px solid #c9dff1;
+           border-radius:8px; padding:10px; max-width:640px; }
+  figure img { max-width:100%; height:auto; border:1px solid #dbe3ec; border-radius:4px; background:#fff; }
+  figcaption { font-size:12px; color:#14507a; margin-top:6px; font-style:italic; }
+  .src { display:block; font-size:10px; color:#889; font-style:normal; margin-top:2px; }
+
+  .plan-implantation { display:inline-block; border-collapse:collapse; margin:6px 0; }
+  .plan-implantation td, .plan-implantation th { border:2px solid #10456a; padding:10px 14px; text-align:center; font-size:12px; }
+  .plan-implantation th { background:linear-gradient(180deg,#dcebf8,#c9dff1); color:#10456a; }
+  .pair { background:#e8f4fd; }
+
+  /* ================= Impression / PDF : sauts de page propres ================= */
+  @page { size: A4; margin: 12mm 12mm 14mm 12mm; }
+
+  @media print {
+    body   { background:#fff; font-size:11.5px; }
+    .page  { max-width:none; padding:0; }
+
+    /* Supprimer ombres/arrondis inutiles au papier, économiser l'encre */
+    header.doc { border-radius:0; box-shadow:none; padding:12px 16px; }
+    .mode { box-shadow:none; break-inside:avoid; page-break-inside:avoid; }
+    .mode .num { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+    /* Un bloc de contenu (encadré .mode) ne doit pas être coupé :
+       s'il ne tient pas dans l'espace restant, il passe à la page suivante.
+       Exception : les très gros blocs, sinon page blanche garantie. */
+    .mode { break-inside:avoid; }
+    .mode.gros { break-inside:auto; }
+
+    /* Titres jamais orphelins en bas de page : toujours suivis de leur contenu */
+    h2 { break-after:avoid; page-break-after:avoid; }
+    h3 { break-after:avoid; page-break-after:avoid; }
+
+    /* Figures, encadrés et lignes de tableau insécables */
+    figure { break-inside:avoid; page-break-inside:avoid; }
+    figcaption { break-before:avoid; }
+    .note, .astuce, .danger { break-inside:avoid; page-break-inside:avoid; }
+    table.doc { break-inside:auto; }
+    table.doc tr { break-inside:avoid; page-break-inside:avoid; }
+    table.doc thead { display:table-header-group; }   /* répéter l'en-tête sur chaque page */
+    .plan-implantation { break-inside:avoid; }
+
+    /* Éviter les lignes veuves/orphelines dans les paragraphes */
+    p, li { orphans:2; widows:2; }
+
+    /* Liens : ne pas imprimer l'URL après le texte */
+    a { text-decoration:none; color:inherit; }
+  }
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <h1>⚡ Document de pose — Installation photovoltaïque</h1>
+  <p>12 modules en portrait (3 rangées × 4) — micro-onduleurs APsystems DS3 · passerelle ECU-C · fixations ISY-HOOK</p>
+</header>
+
+<div class="page">
+
+  <h2>0. Vue d'ensemble et matériel</h2>
+  <div class="mode">
+    <table class="doc">
+      <tr><th style="width:45%">Élément</th><th>Détail</th></tr>
+      <tr><td><strong>Modules PV</strong></td><td>12 panneaux, pose <strong>portrait</strong>, 3 rangées × 4 colonnes</td></tr>
+      <tr><td><strong>Micro-onduleurs</strong></td><td><strong>6 × APsystems DS3</strong> (1 DS3 = 2 modules, 2 MPPT indépendants, IP67, ZigBee)</td></tr>
+      <tr><td><strong>Passerelle</strong></td><td>ECU-C (communication ZigBee, alimentation 110–277 VAC ou 12–16 VDC, IP20)</td></tr>
+      <tr><td><strong>Fixations toiture</strong></td><td>ISY-HOOK : crochets tuile mécanique + rails 36,5×50 mm (2,4 m)</td></tr>
+      <tr><td><strong>Câblage AC</strong></td><td>Câble bus Y3 monophasé H07RN-F 3G2,5 mm² — connecteurs espacés de <strong>2 150 mm</strong>, 23 A, IP67</td></tr>
+      <tr><td><strong>Mise à la terre</strong></td><td>Terre intégrée au bus + griffes MALT rails + câbles vert/jaune cadres modules</td></tr>
+      <tr><td><strong>Coffret AC</strong></td><td>Boîtier de raccordement (non fourni) : disjoncteur bipolaire + parafoudre recommandé</td></tr>
+    </table>
+    <div class="danger">🚨 <strong>Règle d'or des branchements</strong> : raccorder dans l'ordre <strong>Terre → Bus AC → DC</strong>.
+      Pour débrancher : <strong>AC d'abord</strong> (disjoncteur ouvert), puis DC. Le boîtier du micro-onduleur peut
+      atteindre <strong>80 °C</strong> — ne pas toucher. Ne jamais porter un micro par son câble.</div>
+    <div class="astuce">💡 Vérifier avant tout : compatibilité modules/DS3 (outil <em>E-Decider</em> APsystems),
+      tension à vide (Voc) des panneaux ≤ limite du DS3, charpente en état de porter le surpoids (Eurocodes).</div>
+  </div>
+
+  <h2>1. Calepinage et fixations toiture (ISY-HOOK)</h2>
+  <div class="mode gros">
+    <h3><span class="num">1</span>Règles de calepinage</h3>
+    <table class="doc">
+      <tr><th style="width:55%">Règle</th><th>Valeur</th></tr>
+      <tr><td>Entraxe max entre crochets</td><td><strong>1,80 m</strong></td></tr>
+      <tr><td>Rail libre en extrémité (pour étrier extérieur)</td><td>≥ <strong>50 mm</strong></td></tr>
+      <tr><td>Dépassement de rail au-delà du dernier crochet</td><td>≤ <strong>300 mm</strong></td></tr>
+      <tr><td>Écart crochet ↔ tuile</td><td>≥ <strong>5 mm</strong> (cale sous le pied si contact)</td></tr>
+      <tr><td>Vis à bois par crochet</td><td><strong>2</strong> (3 si chevron large ; planche intermédiaire sur fermettes)</td></tr>
+    </table>
+    <figure>
+      <img src="img/isypv-portrait-rails.jpg" alt="Vue de la structure en mode portrait, rails horizontaux"/>
+      <figcaption>Structure ISY-PV en mode portrait, rails horizontaux<span class="src">Source : Notice ISY-HOOK, p. 8</span></figcaption>
+    </figure>
+
+    <h3><span class="num">2</span>Choix du crochet (tuiles semi-galbées = tuile mécanique)</h3>
+    <ul class="etape">
+      <li><strong>Crochet standard réglable</strong> réf. 380082 <em>ou</em> <strong>crochet TMH</strong> réf. 380022 V3, avec tirefond bois M10×200/250.</li>
+      <li>Outils : visseuse + embout hexagonal, meuleuse, cordeau, clé dynamométrique, clés 10–13 mm.</li>
+    </ul>
+
+    <h3><span class="num">3</span>Pose de chaque crochet</h3>
+    <ol class="etape">
+      <li>Écarter la tuile, repérer le <strong>chevron</strong>, visser le crochet sur le chevron (2 vis à bois).</li>
+      <li><strong>Meuler la tuile du dessous</strong> au passage du crochet (et son emboîtement) pour que la tuile du dessus ne se soulève pas.</li>
+      <li>Vérifier l'écart ≥ 5 mm avec la tuile ; poser une <strong>cale</strong> sous le pied du crochet si contact.</li>
+      <li>Assurer l'<strong>étanchéité</strong> au passage du crochet (bande souple / plomb si nécessaire).</li>
+    </ol>
+    <figure>
+      <img src="img/isypv-sens-montage.jpg" alt="Sens de montage : module, rail, crochet, vis à bois"/>
+      <figcaption>Sens de montage : A module · B rail · C crochet · D vis à bois<span class="src">Source : Notice ISY-HOOK, p. 11</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/isypv-meulage-tuile.jpg" alt="Meulage des tuiles au passage du crochet"/>
+      <figcaption>Préparation des tuiles : meulage au passage du crochet (A-A / B-B)<span class="src">Source : Notice ISY-HOOK, p. 13</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/isypv-crochet-ecart.jpg" alt="Montage correct du crochet avec écart de 5 mm et cale"/>
+      <figcaption>Montage correct : écart ≥ 5 mm, cale (K) sous le pied si besoin<span class="src">Source : Notice ISY-HOOK, p. 12</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/isypv-crochet-incorrect.jpg" alt="Montage incorrect : le crochet repose sur la tuile du dessous"/>
+      <figcaption>Montage <strong>incorrect</strong> à proscrire : le crochet repose sur la tuile du dessous<span class="src">Source : Notice ISY-HOOK, p. 12</span></figcaption>
+    </figure>
+    <div class="note">⚠️ Ne jamais utiliser les crochets comme marchepieds. L'installateur reste responsable du nombre
+      et de l'espacement des crochets selon les charges climatiques (configurateur ISY-PV, note de calcul Eurocodes).</div>
+
+    <h3><span class="num">4</span>Rails</h3>
+    <ul class="etape">
+      <li><strong>4 lignes de rails horizontaux</strong> (haut rangée 1 · entre 1-2 · entre 2-3 · bas rangée 3), chaque ligne couvrant les 4 colonnes.</li>
+      <li>Rails 2,4 m raccordés par <strong>éclisse à clip</strong> (aucune vis, respecter la butée du rivet).</li>
+      <li>Fixation rail/crochet : <strong>10 Nm</strong>, le haut du crochet ne doit pas dépasser le rail.</li>
+      <li>Étriers extérieurs et intermédiaires : <strong>4,5 Nm</strong>.</li>
+    </ul>
+    <figure>
+      <img src="img/isypv-rail-crochet-10nm.jpg" alt="Fixation du rail sur le crochet, couple 10 Nm"/>
+      <figcaption>Fixation des rails aux crochets — couple 10 Nm<span class="src">Source : Notice ISY-HOOK, p. 17</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/isypv-etriers-45nm.jpg" alt="Montage des étriers extérieurs et intermédiaires, couple 4,5 Nm"/>
+      <figcaption>Étriers extérieurs/intermédiaires — couple 4,5 Nm<span class="src">Source : Notice ISY-HOOK, p. 18</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>2. Implantation des micro-onduleurs (6 × DS3)</h2>
+  <div class="mode gros">
+    <h3><span class="num">5</span>Appairage des modules</h3>
+    <p>1 DS3 par <strong>paire de panneaux adjacents dans la même rangée</strong> :</p>
+    <table class="plan-implantation">
+      <tr><th>Rangée</th><th colspan="4">Colonnes 1 → 4</th></tr>
+      <tr><th>Rangée 1</th><td class="pair">P1 · P2<br/><strong>DS3-A</strong></td><td></td><td class="pair">P3 · P4<br/><strong>DS3-B</strong></td><td></td></tr>
+      <tr><th>Rangée 2</th><td class="pair">P5 · P6<br/><strong>DS3-C</strong></td><td></td><td class="pair">P7 · P8<br/><strong>DS3-D</strong></td><td></td></tr>
+      <tr><th>Rangée 3</th><td class="pair">P9 · P10<br/><strong>DS3-E</strong></td><td></td><td class="pair">P11 · P12<br/><strong>DS3-F</strong></td><td></td></tr>
+    </table>
+    <h3><span class="num">6</span>Fixation</h3>
+    <ol class="etape">
+      <li>Marquer l'emplacement sur le rail en tenant compte de la boîte de jonction du module.</li>
+      <li>Fixer le micro <strong>sous le module</strong>, <strong>rondelle de terre face au support</strong>.</li>
+      <li>Laisser <strong>≥ 1,5 cm</strong> d'espace au-dessus et en dessous (ventilation), hors exposition directe pluie/UV.</li>
+      <li>Coller une étiquette du n° de série sur le <strong>plan d'implantation</strong> et la 2<sup>e</sup> sur le cadre du module.</li>
+    </ol>
+    <figure>
+      <img src="img/ds3-fixation-micro.jpg" alt="Fixation du micro-onduleur au support, rondelle de terre face au support"/>
+      <figcaption>Fixation du micro-onduleur — rondelle de mise à la terre face au support<span class="src">Source : Manuel DS3, p. 10 (Figure 2)</span></figcaption>
+    </figure>
+    <div class="astuce">💡 Le plan d'implantation (Rangées 1-3 × Colonnes 1-4) se trouve en dernière page du
+      manuel DS3 : il servira au scan des n° de série dans EMA Manager (section 8).</div>
+  </div>
+
+  <h2>3. Câblage AC (câble bus Y3)</h2>
+  <div class="mode">
+    <h3><span class="num">7</span>Pose du bus</h3>
+    <ol class="etape">
+      <li>Connecteurs du bus espacés de <strong>2 150 mm</strong> : vérifier l'alignement avec la largeur des panneaux
+          (portrait ≈ 1,1 m) <em>avant</em> de fixer les micros ; utiliser les <strong>connecteurs AC mâle/femelle d'extension</strong> si le pas ne tombe pas juste.</li>
+      <li>Une descente par rangée ou un tronc unique : 6 micros, très en dessous du max par branche ; l'extrémité part vers le <strong>coffret AC</strong>.</li>
+      <li>Couleurs : <strong>Marron = L · Bleu = N · Jaune/vert = PE</strong> — vérifier avant raccordement.</li>
+      <li><strong>Bouchon de terminaison</strong> obligatoire en extrémité de bus ; <strong>bouchons Y-CONN</strong> sur tout connecteur non utilisé.</li>
+      <li>Brancher chaque micro sur le bus jusqu'au <strong>« clic »</strong> franc d'enclenchement.</li>
+    </ol>
+    <div class="danger">🚨 Un câblage L/N inversé détruit les micro-onduleurs <strong>sans couverture garantie</strong>.</div>
+    <figure>
+      <img src="img/ds3-bus-ac-clic.jpg" alt="Raccordement du micro-onduleur au câble bus AC, clic d'enclenchement"/>
+      <figcaption>Raccordement au bus AC — « clic » d'enclenchement<span class="src">Source : Manuel DS3, p. 11 (Figure 5)</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/ds3-bouchon-terminaison.jpg" alt="Bouchon de terminaison en extrémité de câble bus"/>
+      <figcaption>Bouchon de terminaison en extrémité de bus<span class="src">Source : Manuel DS3, p. 12 (Figure 8)</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>4. Câblage DC (modules → micros)</h2>
+  <div class="mode">
+    <h3><span class="num">8</span>Raccordement des modules</h3>
+    <ul class="etape">
+      <li>Chaque panneau sur <strong>sa propre entrée DC</strong> du DS3 — ne <strong>jamais</strong> mélanger + et − de panneaux différents sur une même entrée (destruction hors garantie).</li>
+      <li>Au branchement du 1<sup>er</sup> panneau, la LED doit clignoter <strong>1× rouge puis 10× vert</strong> (séquence de 10 s — à surveiller en direct).</li>
+    </ul>
+    <figure>
+      <img src="img/ds3-raccordement-dc.jpg" alt="Raccordement des câbles DC des modules au micro-onduleur"/>
+      <figcaption>Raccordement DC des modules — chaque panneau sur une entrée dédiée<span class="src">Source : Manuel DS3, p. 14</span></figcaption>
+    </figure>
+    <div class="note">⚠️ Ne jamais débrancher un connecteur DC sous tension : ouvrir le disjoncteur AC d'abord.</div>
+  </div>
+
+  <h2>5. Mise à la terre</h2>
+  <div class="mode">
+    <h3><span class="num">9</span>Trois niveaux de mise à la terre</h3>
+    <table class="doc">
+      <tr><th style="width:30%">Niveau</th><th>Mise en œuvre</th></tr>
+      <tr><td><strong>Bus AC</strong></td><td>Câble de terre intégré au bus Y3 — suffit en général</td></tr>
+      <tr><td><strong>Rails</strong></td><td><strong>Griffe MALT ISY-PV</strong> (réf. 380057) sous chaque étrier — équipotentialité cadres ↔ structure (UTE C 15-712-1)</td></tr>
+      <tr><td><strong>Cadres modules</strong></td><td>Câble vert/jaune à cosse : vis sur le cadre du module, autre extrémité sur terre <strong>≥ 6 mm²</strong> reliée à la terre de la maison (borne de dérivation)</td></tr>
+    </table>
+    <figure>
+      <img src="img/isypv-griffe-malt.jpg" alt="Mise en oeuvre de la griffe MALT sous l'étrier"/>
+      <figcaption>Griffe MALT positionnée sous l'étrier<span class="src">Source : Notice ISY-HOOK, p. 19</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/malt-modules-cable.jpg" alt="Câble de mise à la terre des cadres de modules"/>
+      <figcaption>Câble de terre cadres : cosse vissée sur le module + borne de dérivation ≥ 6 mm²<span class="src">Source : Notice Ground connection, p. 1</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>6. Partie AC / coffret</h2>
+  <div class="mode">
+    <h3><span class="num">10</span>Protection</h3>
+    <ul class="etape">
+      <li><strong>Disjoncteur bipolaire</strong> adapté côté AC — obligatoire pour la connexion réseau.</li>
+      <li>Pas de différentiel 30 mA ni AFCI/GFCI sauf exigence locale (recommandation constructeur).</li>
+      <li><strong>Parafoudre dans le coffret AC fortement recommandé</strong>, même si non exigé.</li>
+      <li>Étiquettes de danger électrique sur le coffret et l'accès aux parties actives.</li>
+    </ul>
+    <figure>
+      <img src="img/ds3-cablage-monophase.jpg" alt="Schéma de câblage monophasé de la série DS3"/>
+      <figcaption>Schéma de câblage monophasé — série DS3<span class="src">Source : Manuel DS3, p. 21 (Figure 12)</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>7. Passerelle ECU-C — où l'installer ?</h2>
+  <div class="mode">
+    <p>L'ECU-C est un <strong>boîtier de communication (ZigBee)</strong>, pas un équipement de puissance :
+    il ne se câble pas aux micro-onduleurs. Il lui faut seulement une alimentation 230 V
+    (L1+N+PE) et Internet (Ethernet conseillé, WiFi ou pont CPL).</p>
+
+    <h3>Alimentation et protection</h3>
+    <table class="doc">
+      <tr><th style="width:30%">Exigence</th><th>Détail</th></tr>
+      <tr><td><strong>Sectionneur</strong> <span class="oblig">*</span></td><td><strong>Obligatoire</strong> (notice ECU-C, p. 5) : l'entrée AC doit pouvoir être coupée. Consommation de l'ECU-C : <strong>3 W seulement</strong>.</td></tr>
+      <tr><td><strong>Protection dédiée</strong> (recommandé)</td><td><strong>Disjoncteur-sectionneur 2 A bipolaire dédié</strong> : il combine protection et sectionnement en un seul module, et permet de couper l'ECU-C sans toucher aux autres circuits (maintenance, reset).</td></tr>
+      <tr><td>Source d'alimentation</td><td>Depuis le <strong>réseau</strong> (230 V) — <u>jamais</u> depuis le circuit de production PV. Alternative : alimentation auxiliaire <strong>12–16 VDC</strong>.</td></tr>
+    </table>
+
+    <h3>Encombrement dans le tableau</h3>
+    <table class="doc">
+      <tr><th style="width:30%">Dimension</th><th>Impact</th></tr>
+      <tr><td>210 × 120 × 41 mm (L×H×P), 500 g</td><td>Largeur 210 mm sur rail DIN = <strong>≈ 12 modules consécutifs</strong> (pas de 17,5 mm)</td></tr>
+      <tr><td>Hauteur 120 mm</td><td>Supérieure au gabarit standard d'un module (~85–90 mm) : prévoir une <strong>rangée entière dédiée</strong>, sans rail au-dessus</td></tr>
+      <tr><td>Profondeur 41 mm</td><td>Faible, mais compter la place des câbles et des connecteurs devant</td></tr>
+    </table>
+    <div class="note">⚠️ Même si le montage sur rail DIN est prévu par le constructeur (4 boutons-pressions), rappelez-vous
+      la contrainte d'antennes ci-dessous : dans un tableau <strong>métallique</strong>, le signal ZigBee/WiFi sera bloqué.
+      Dans ce cas, préférer le montage mural à côté du tableau.</div>
+    <table class="doc">
+      <tr><th style="width:30%">Option</th><th>Conditions (notice ECU-C)</th></tr>
+      <tr>
+        <td><span class="badge badge-traitee">Recommandé</span> <strong>Intérieur, sur mur</strong></td>
+        <td>Local <strong>froid, sec, intérieur</strong>, hors de portée des enfants, près du tableau et du routeur. Fixation : 4 vis M4 + entretoises.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-encours">Possible</span> <strong>Dans le coffret électrique</strong></td>
+        <td>Montage sur rail DIN (retirer les 4 boutons-pressions). ⚠️ <strong>Ne pas laisser les antennes dans un boîtier métallique</strong> : le signal ZigBee/WiFi est bloqué.</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-attente">À éviter</span> <strong>À l'extérieur</strong></td>
+        <td>❌ Interdit en direct : l'ECU-C est <strong>IP20</strong>. Uniquement dans un coffret IP étanche, antenne hors boîtier métallique.</td>
+      </tr>
+    </table>
+    <figure>
+      <img src="img/ecuc-emplacement.jpg" alt="Sélection de l'emplacement d'installation de l'ECU-C"/>
+      <figcaption>Sélection de l'emplacement de l'ECU-C<span class="src">Source : Manuel ECU-C, p. 7 (Schéma 5)</span></figcaption>
+    </figure>
+    <figure>
+      <img src="img/ecuc-connexions.jpg" alt="Connexion des câbles alimentation et LAN de l'ECU-C"/>
+      <figcaption>Connexions : alimentation (haut) + LAN (bas)<span class="src">Source : Manuel ECU-C, p. 9 (Schéma 8)</span></figcaption>
+    </figure>
+    <div class="astuce">💡 <strong>Conseil :</strong> intérieur, à côté du tableau/routeur, câble Ethernet vers la box
+      (connexion la plus stable). Ensuite vérifier le <strong>niveau de signal ZigBee ≥ 2 barres</strong> pour les 6 micros.</div>
+  </div>
+
+  <h2>8. Configuration (EMA Manager, smartphone)</h2>
+  <div class="mode gros">
+    <h3><span class="num">11</span>Paramétrage pas à pas</h3>
+    <ol class="etape">
+      <li>Télécharger <strong>EMA Manager</strong> (Apple Store / Google Play) → <span class="chemin">ECU APP</span> →
+          se connecter au hotspot WiFi de l'ECU (<strong>ECU-C : pas de mot de passe</strong> ; réseau <code>ECU-WIFI_XXXX</code> ou IP <code>172.30.1.1</code>).</li>
+      <li><span class="chemin">Configuration de l'onduleur → Gestion de l'ID</span> : scanner les
+          <strong>6 n° de série à 12 chiffres</strong> (scanner les étiquettes du plan d'implantation — <u>ne pas scanner</u> le n° de l'ECU).</li>
+      <li><span class="chemin">Profil réseau</span> : Europe / France / <strong>UTE C15-712-1</strong> → OK, vérifier l'enregistrement.</li>
+      <li><span class="chemin">Paramètres de date de l'ECU</span> : date, heure, fuseau <strong>Europe/Paris</strong>.</li>
+      <li><span class="chemin">Paramètres réseau de l'ECU</span> : DHCP par défaut si Ethernet vers la box ; sinon WLAN (SSID + mot de passe box).</li>
+      <li><span class="chemin">Progression de la connexion de l'onduleur</span> : vérifier <strong>6/6</strong> micros communicants, signal <strong>≥ 2 barres</strong>.</li>
+      <li><span class="chemin">Champ PV</span> : contrôler la production de chaque module (tension, fréquence, température).</li>
+      <li>Vérifier la <strong>LED comm de l'ECU verte fixe</strong> = données envoyées au portail EMA.</li>
+    </ol>
+    <div class="note">⚠️ <strong>Option zéro injection / limitation d'export</strong> : nécessite les
+      <strong>2 CT obligatoires</strong> (1 côté production + 1 côté consommation), posés <u>hors tension</u>.
+      La fonction gère les micros un par un via ZigBee. Voir notice « ECU-C relay output management ».</div>
+    <figure>
+      <img src="img/ecuc-ct-zero-injection.jpg" alt="Installation des deux CT pour la fonction zéro injection"/>
+      <figcaption>Interface CT : 1 production + 1 consommation (zéro injection)<span class="src">Source : Manuel ECU-C, p. 11 (Schéma 11)</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>9. Mise en service et contrôles</h2>
+  <div class="mode">
+    <h3><span class="num">12</span>Séquence de démarrage</h3>
+    <ol class="etape">
+      <li>Enclencher le disjoncteur de branche, puis le disjoncteur général AC.</li>
+      <li>Production après <strong>~2 min</strong> ; communication ECU après <strong>~5 min</strong>.</li>
+      <li>Contrôles finaux : connexions AC/DC sans pincement, boîtiers fermés, étiquettes posées, plan d'implantation renseigné.</li>
+    </ol>
+    <h3>Légende des LED micro-onduleur</h3>
+    <table class="doc">
+      <tr><th style="width:42%">LED</th><th>Signification</th></tr>
+      <tr><td><span class="badge badge-traitee">Vert lent (5 s)</span></td><td>Produit et communique avec l'ECU ✔</td></tr>
+      <tr><td><span class="badge badge-attente">Rouge lent (2 s)</span></td><td>Ne produit pas</td></tr>
+      <tr><td><span class="badge badge-encours">Vert rapide (2 s)</span></td><td>Produit mais sans l'ECU depuis &gt; 60 min</td></tr>
+      <tr><td><span class="badge badge-attente">Rouge rapide (2 s)</span></td><td>Ne produit pas et sans l'ECU depuis &gt; 60 min</td></tr>
+      <tr><td><span class="badge badge-cond">Rouge fixe</span></td><td><strong>Défaut d'isolement DC</strong> → support APsystems +33 (0)4 81 65 60 40</td></tr>
+    </table>
+    <div class="astuce">💡 Au branchement DC, la séquence normale est <strong>1 flash rouge + 10 flashs verts</strong>.
+      Les micros ne nécessitent aucun entretien régulier. Remplacement : AC off → débrancher AC → DC → support ;
+      mettre à jour l'ID via EMA Manager (fonction « Remplacer »).</div>
+  </div>
+
+  <h2>10. Annexe — Images à extraire des PDF</h2>
+  <div class="mode gros">
+    <p>Le document référence <strong>17 figures</strong> dans le sous-dossier <code>img/</code> (à créer à côté de ce fichier HTML).
+      Pour chaque figure, extraire l'image du PDF indiqué (export d'image ou capture d'écran) et l'enregistrer sous le nom indiqué :</p>
+    <table class="doc">
+      <tr><th style="width:34%">Fichier (img/)</th><th>PDF source</th><th style="width:12%">Page</th><th>Contenu</th></tr>
+      <tr><td><code>isypv-portrait-rails.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>8</td><td>Vue mode portrait rails horizontaux</td></tr>
+      <tr><td><code>isypv-sens-montage.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>11</td><td>Sens de montage module/rail/crochet/vis</td></tr>
+      <tr><td><code>isypv-crochet-ecart.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>12</td><td>Montage correct, écart 5 mm, cale</td></tr>
+      <tr><td><code>isypv-crochet-incorrect.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>12</td><td>Montage incorrect (contact tuile)</td></tr>
+      <tr><td><code>isypv-meulage-tuile.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>13</td><td>Meulage des tuiles au passage du crochet</td></tr>
+      <tr><td><code>isypv-rail-crochet-10nm.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>17</td><td>Fixation rail/crochet 10 Nm</td></tr>
+      <tr><td><code>isypv-etriers-45nm.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>18</td><td>Étriers extérieurs/intermédiaires 4,5 Nm</td></tr>
+      <tr><td><code>isypv-griffe-malt.jpg</code></td><td>Notice Fixations ISY-HOOK</td><td>19</td><td>Griffe MALT sous l'étrier</td></tr>
+      <tr><td><code>ds3-fixation-micro.jpg</code></td><td>Manuel installation DS3</td><td>10</td><td>Fixation micro au support (Figure 2)</td></tr>
+      <tr><td><code>ds3-bus-ac-clic.jpg</code></td><td>Manuel installation DS3</td><td>11</td><td>Raccordement bus AC, clic (Figure 5)</td></tr>
+      <tr><td><code>ds3-bouchon-terminaison.jpg</code></td><td>Manuel installation DS3</td><td>12</td><td>Bouchon de terminaison (Figure 8)</td></tr>
+      <tr><td><code>ds3-raccordement-dc.jpg</code></td><td>Manuel installation DS3</td><td>14</td><td>Raccordement DC des modules</td></tr>
+      <tr><td><code>ds3-cablage-monophase.jpg</code></td><td>Manuel installation DS3</td><td>21</td><td>Schéma câblage monophasé (Figure 12)</td></tr>
+      <tr><td><code>ecuc-emplacement.jpg</code></td><td>Manuel passerelle ECU-C</td><td>7</td><td>Emplacement d'installation (Schéma 5)</td></tr>
+      <tr><td><code>ecuc-connexions.jpg</code></td><td>Manuel passerelle ECU-C</td><td>9</td><td>Connexion câbles (Schéma 8)</td></tr>
+      <tr><td><code>ecuc-ct-zero-injection.jpg</code></td><td>Manuel passerelle ECU-C</td><td>11</td><td>CT production/consommation (Schéma 11)</td></tr>
+      <tr><td><code>malt-modules-cable.jpg</code></td><td>Notice Ground connection (EN)</td><td>1</td><td>Câble de terre cadres modules</td></tr>
+    </table>
+    <div class="astuce">💡 En l'absence d'image, chaque figure affiche son texte alternatif descriptif : le document
+      reste lisible sans le dossier <code>img/</code>.</div>
+  </div>
+
+  <footer class="doc">Document de pose — Installation PV 12 modules (3×4 portrait) · APsystems DS3 / ECU-C · Fixations ISY-HOOK<br/>
+  Sources : notices constructeur ISY-PV (ETN A.24.08620) et APsystems — à compléter par la note de calcul Eurocodes du projet</footer>
+</div>
+
+</body>
+</html>
