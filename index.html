@@ -58,6 +58,44 @@
   .plan-implantation td, .plan-implantation th { border:2px solid #10456a; padding:10px 14px; text-align:center; font-size:12px; }
   .plan-implantation th { background:linear-gradient(180deg,#dcebf8,#c9dff1); color:#10456a; }
   .pair { background:#e8f4fd; }
+
+  /* ================= Impression / PDF : sauts de page propres ================= */
+  @page { size: A4; margin: 12mm 12mm 14mm 12mm; }
+
+  @media print {
+    body   { background:#fff; font-size:11.5px; }
+    .page  { max-width:none; padding:0; }
+
+    /* Supprimer ombres/arrondis inutiles au papier, économiser l'encre */
+    header.doc { border-radius:0; box-shadow:none; padding:12px 16px; }
+    .mode { box-shadow:none; break-inside:avoid; page-break-inside:avoid; }
+    .mode .num { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+    /* Un bloc de contenu (encadré .mode) ne doit pas être coupé :
+       s'il ne tient pas dans l'espace restant, il passe à la page suivante.
+       Exception : les très gros blocs, sinon page blanche garantie. */
+    .mode { break-inside:avoid; }
+    .mode.gros { break-inside:auto; }
+
+    /* Titres jamais orphelins en bas de page : toujours suivis de leur contenu */
+    h2 { break-after:avoid; page-break-after:avoid; }
+    h3 { break-after:avoid; page-break-after:avoid; }
+
+    /* Figures, encadrés et lignes de tableau insécables */
+    figure { break-inside:avoid; page-break-inside:avoid; }
+    figcaption { break-before:avoid; }
+    .note, .astuce, .danger { break-inside:avoid; page-break-inside:avoid; }
+    table.doc { break-inside:auto; }
+    table.doc tr { break-inside:avoid; page-break-inside:avoid; }
+    table.doc thead { display:table-header-group; }   /* répéter l'en-tête sur chaque page */
+    .plan-implantation { break-inside:avoid; }
+
+    /* Éviter les lignes veuves/orphelines dans les paragraphes */
+    p, li { orphans:2; widows:2; }
+
+    /* Liens : ne pas imprimer l'URL après le texte */
+    a { text-decoration:none; color:inherit; }
+  }
 </style>
 </head>
 <body>
@@ -89,7 +127,7 @@
   </div>
 
   <h2>1. Calepinage et fixations toiture (ISY-HOOK)</h2>
-  <div class="mode">
+  <div class="mode gros">
     <h3><span class="num">1</span>Règles de calepinage</h3>
     <table class="doc">
       <tr><th style="width:55%">Règle</th><th>Valeur</th></tr>
@@ -154,7 +192,7 @@
   </div>
 
   <h2>2. Implantation des micro-onduleurs (6 × DS3)</h2>
-  <div class="mode">
+  <div class="mode gros">
     <h3><span class="num">5</span>Appairage des modules</h3>
     <p>1 DS3 par <strong>paire de panneaux adjacents dans la même rangée</strong> :</p>
     <table class="plan-implantation">
@@ -281,7 +319,7 @@
   </div>
 
   <h2>8. Configuration (EMA Manager, smartphone)</h2>
-  <div class="mode">
+  <div class="mode gros">
     <h3><span class="num">11</span>Paramétrage pas à pas</h3>
     <ol class="etape">
       <li>Télécharger <strong>EMA Manager</strong> (Apple Store / Google Play) → <span class="chemin">ECU APP</span> →
@@ -327,7 +365,7 @@
   </div>
 
   <h2>10. Annexe — Images à extraire des PDF</h2>
-  <div class="mode">
+  <div class="mode gros">
     <p>Le document référence <strong>17 figures</strong> dans le sous-dossier <code>img/</code> (à créer à côté de ce fichier HTML).
       Pour chaque figure, extraire l'image du PDF indiqué (export d'image ou capture d'écran) et l'enregistrer sous le nom indiqué :</p>
     <table class="doc">
