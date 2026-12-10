@@ -290,7 +290,26 @@
   <div class="mode">
     <p>L'ECU-C est un <strong>boîtier de communication (ZigBee)</strong>, pas un équipement de puissance :
     il ne se câble pas aux micro-onduleurs. Il lui faut seulement une alimentation 230 V
-    (L1+N+PE, avec <strong>sectionneur</strong>) et Internet (Ethernet conseillé, WiFi ou pont CPL).</p>
+    (L1+N+PE) et Internet (Ethernet conseillé, WiFi ou pont CPL).</p>
+
+    <h3>Alimentation et protection</h3>
+    <table class="doc">
+      <tr><th style="width:30%">Exigence</th><th>Détail</th></tr>
+      <tr><td><strong>Sectionneur</strong> <span class="oblig">*</span></td><td><strong>Obligatoire</strong> (notice ECU-C, p. 5) : l'entrée AC doit pouvoir être coupée. Consommation de l'ECU-C : <strong>3 W seulement</strong>.</td></tr>
+      <tr><td><strong>Protection dédiée</strong> (recommandé)</td><td><strong>Disjoncteur-sectionneur 2 A bipolaire dédié</strong> : il combine protection et sectionnement en un seul module, et permet de couper l'ECU-C sans toucher aux autres circuits (maintenance, reset).</td></tr>
+      <tr><td>Source d'alimentation</td><td>Depuis le <strong>réseau</strong> (230 V) — <u>jamais</u> depuis le circuit de production PV. Alternative : alimentation auxiliaire <strong>12–16 VDC</strong>.</td></tr>
+    </table>
+
+    <h3>Encombrement dans le tableau</h3>
+    <table class="doc">
+      <tr><th style="width:30%">Dimension</th><th>Impact</th></tr>
+      <tr><td>210 × 120 × 41 mm (L×H×P), 500 g</td><td>Largeur 210 mm sur rail DIN = <strong>≈ 12 modules consécutifs</strong> (pas de 17,5 mm)</td></tr>
+      <tr><td>Hauteur 120 mm</td><td>Supérieure au gabarit standard d'un module (~85–90 mm) : prévoir une <strong>rangée entière dédiée</strong>, sans rail au-dessus</td></tr>
+      <tr><td>Profondeur 41 mm</td><td>Faible, mais compter la place des câbles et des connecteurs devant</td></tr>
+    </table>
+    <div class="note">⚠️ Même si le montage sur rail DIN est prévu par le constructeur (4 boutons-pressions), rappelez-vous
+      la contrainte d'antennes ci-dessous : dans un tableau <strong>métallique</strong>, le signal ZigBee/WiFi sera bloqué.
+      Dans ce cas, préférer le montage mural à côté du tableau.</div>
     <table class="doc">
       <tr><th style="width:30%">Option</th><th>Conditions (notice ECU-C)</th></tr>
       <tr>
